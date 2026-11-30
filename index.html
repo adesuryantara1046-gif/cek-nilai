@@ -1,188 +1,72 @@
+
 <!DOCTYPE html>
 <html lang="id">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>CEK NILAI — SMA Negeri 8 Denpasar</title>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<style>
-:root{--blue:#2457d6;--blue2:#1744b8;--ink:#172033;--muted:#68748a;--line:#e7ebf2;--bg:#f5f7fb;--white:#fff;--red:#d83b4b;--green:#13865b;--shadow:0 12px 35px rgba(25,45,85,.08)}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink)}
-button,input,select,textarea{font:inherit}button{cursor:pointer}.hidden{display:none!important}
-.login-wrap{min-height:100vh;display:grid;grid-template-columns:1.05fr .95fr;background:#fff}
-.login-art{background:linear-gradient(145deg,#163caa,#3475ed);color:#fff;padding:clamp(28px,6vw,76px);display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden}
-.login-art:after,.login-art:before{content:"";position:absolute;border:1px solid rgba(255,255,255,.15);border-radius:50%;width:420px;height:420px;right:-130px;top:15%}.login-art:before{width:600px;height:600px;right:-220px;top:4%}
-.brand-mark{width:48px;height:48px;border-radius:15px;background:rgba(255,255,255,.18);display:grid;place-items:center;font-weight:800;font-size:20px}
-.login-art h1{font-size:clamp(36px,5vw,60px);line-height:1.05;margin:22px 0 14px;letter-spacing:-2px}.login-art p{color:#dbe7ff;max-width:440px;line-height:1.7}.art-foot{font-size:13px;color:#dbe7ff}
-.login-panel{display:grid;place-items:center;padding:30px}.login-card{width:min(420px,100%)}.login-card h2{font-size:28px;margin:0 0 8px;letter-spacing:-.7px}.sub{color:var(--muted);font-size:14px;line-height:1.6;margin:0 0 28px}
-.field{display:grid;gap:7px;margin:15px 0}.field label{font-size:13px;font-weight:650;color:#354158}.field input,.field select,.field textarea{width:100%;padding:12px 13px;border:1px solid #dce2ec;border-radius:10px;background:#fff;outline:none;color:var(--ink)}.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--blue);box-shadow:0 0 0 3px #2457d61a}
-.btn{border:0;border-radius:10px;padding:12px 16px;font-weight:700;background:var(--blue);color:#fff;transition:.2s}.btn:hover{background:var(--blue2);transform:translateY(-1px)}.btn:disabled{opacity:.6;cursor:wait;transform:none}.btn-light{background:#eef3ff;color:var(--blue)}.btn-light:hover{background:#e0eaff}.btn-danger{background:#fff0f1;color:var(--red)}.btn-danger:hover{background:#ffe2e5}.btn-block{width:100%;margin-top:8px}
-.login-help{font-size:12px;color:var(--muted);margin-top:18px;line-height:1.6}
-#app{min-height:100vh}.topbar{height:70px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 28px;position:sticky;top:0;z-index:5}
-.brand{display:flex;align-items:center;gap:11px;font-weight:800;letter-spacing:-.3px}.brand-icon{width:38px;height:38px;background:var(--blue);color:#fff;border-radius:12px;display:grid;place-items:center}.brand small{display:block;font-size:10px;letter-spacing:.7px;color:var(--muted);font-weight:600;margin-top:2px}
-.user-area{display:flex;align-items:center;gap:12px}.avatar{width:36px;height:36px;border-radius:50%;background:#eaf0ff;color:var(--blue);display:grid;place-items:center;font-weight:800}
-.layout{display:grid;grid-template-columns:245px 1fr;min-height:calc(100vh - 70px)}.sidebar{background:#fff;border-right:1px solid var(--line);padding:22px 14px}.nav-label{font-size:10px;font-weight:800;color:#9aa4b5;letter-spacing:1.2px;padding:10px 12px}.nav-btn{width:100%;border:0;background:transparent;text-align:left;padding:11px 12px;border-radius:9px;color:#5b667a;font-weight:650;margin:2px 0;display:flex;gap:11px;align-items:center}.nav-btn:hover,.nav-btn.active{background:#edf2ff;color:var(--blue)}.nav-ico{width:19px;text-align:center}
-main{padding:30px;min-width:0;max-width:1500px;width:100%;margin:0 auto}.page-head{display:flex;justify-content:space-between;align-items:flex-start;gap:15px;margin-bottom:24px}.page-head h1{font-size:25px;margin:0 0 6px;letter-spacing:-.7px}.page-head p{margin:0;color:var(--muted);font-size:14px}
-.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:15px;margin-bottom:22px}.stat{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px;box-shadow:0 3px 12px rgba(20,40,80,.025)}.stat span{font-size:12px;color:var(--muted)}.stat strong{display:block;font-size:27px;margin-top:8px;letter-spacing:-1px}
-.panel{background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px;box-shadow:0 3px 12px rgba(20,40,80,.025);margin-bottom:18px}.panel-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:16px}.panel h3{margin:0;font-size:16px}.toolbar{display:flex;gap:9px;flex-wrap:wrap}.toolbar input,.toolbar select{padding:10px 12px;border:1px solid var(--line);border-radius:9px;min-width:170px}
-.table-wrap{overflow:auto}table{border-collapse:collapse;width:100%;font-size:13px}th{text-align:left;color:#778298;font-size:11px;text-transform:uppercase;letter-spacing:.5px;background:#f8f9fc}th,td{padding:13px 12px;border-bottom:1px solid #edf0f5;white-space:nowrap}td{color:#354158}tbody tr:last-child td{border-bottom:0}.empty{text-align:center;color:var(--muted);padding:30px}
-.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 14px}.form-actions{display:flex;justify-content:flex-end;gap:9px;margin-top:15px}
-.notice{padding:12px 14px;border-radius:10px;background:#eef4ff;color:#3158a8;font-size:13px;line-height:1.55;margin:12px 0}.error{background:#fff0f1;color:#b52c3b}.success{background:#eaf8f1;color:#11764e}
-.badge{font-size:11px;font-weight:700;border-radius:20px;padding:5px 9px;background:#edf2ff;color:var(--blue)}
-.mobile-menu{display:none}
-@media(max-width:850px){.login-wrap{grid-template-columns:1fr}.login-art{display:none}.layout{grid-template-columns:1fr}.sidebar{display:none;position:fixed;top:70px;bottom:0;left:0;width:250px;z-index:10;box-shadow:var(--shadow);overflow:auto}.sidebar.open{display:block}.mobile-menu{display:inline-flex}.topbar{padding:0 16px}main{padding:20px 15px}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.page-head{align-items:center}.page-head h1{font-size:22px}}
-@media(max-width:520px){.stats{gap:9px}.stat{padding:14px}.stat strong{font-size:23px}.panel{padding:15px}.form-grid{grid-template-columns:1fr}.user-area .user-name{display:none}.toolbar input,.toolbar select{width:100%}.page-head{flex-wrap:wrap}}
-</style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CEK NILAI | SMA Negeri 8 Denpasar</title>
+
+    <!-- SUPABASE -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+    <!-- EXCEL -->
+    <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+
+    <!-- BAGIAN 2: CSS DAN DESAIN AKAN DITAMBAHKAN DI SINI -->
+
 </head>
 <body>
-<section id="loginScreen" class="login-wrap">
-  <div class="login-art">
-    <div><div class="brand-mark">CN</div><h1>CEK<br>NILAI.</h1><p>Portal informasi hasil belajar peserta didik SMA Negeri 8 Denpasar. Akses nilai dengan mudah, kapan saja.</p></div>
-    <div class="art-foot">SMA NEGERI 8 DENPASAR · TAHUN AJARAN BERJALAN</div>
-  </div>
-  <div class="login-panel"><div class="login-card">
-    <h2>Selamat datang</h2><p class="sub">Masuk ke akun CEK NILAI untuk melanjutkan.</p>
-    <div class="field"><label for="loginRole">Masuk sebagai</label><select id="loginRole"><option value="ADMIN">Administrator</option><option value="GURU">Guru</option><option value="SISWA">Siswa</option></select></div>
-    <div class="field"><label id="identityLabel" for="identity">Email administrator</label><input id="identity" autocomplete="username" placeholder="admin@ceknilai.com"></div>
-    <div class="field"><label for="password">Kata sandi</label><input id="password" type="password" autocomplete="current-password" placeholder="Masukkan kata sandi"></div>
-    <div id="loginMessage"></div>
-    <button id="loginButton" class="btn btn-block" onclick="login()">Masuk ke aplikasi</button>
-    <p class="login-help">Akun administrator menggunakan email. Login NIP Guru dan NIS Siswa akan diaktifkan melalui fungsi autentikasi aman Supabase pada tahap konfigurasi berikutnya.</p>
-  </div></div>
-</section>
 
-<section id="app" class="hidden">
-  <header class="topbar">
-    <div style="display:flex;align-items:center;gap:12px"><button class="btn btn-light mobile-menu" onclick="toggleMenu()">☰</button><div class="brand"><div class="brand-icon">CN</div><div>CEK NILAI<small>SMA NEGERI 8 DENPASAR</small></div></div></div>
-    <div class="user-area"><div class="avatar" id="avatar">A</div><div class="user-name"><strong id="userName" style="font-size:13px">Administrator</strong><div id="userRole" style="font-size:11px;color:var(--muted)">ADMIN</div></div><button class="btn btn-light" onclick="logout()">Keluar</button></div>
-  </header>
-  <div class="layout">
-    <aside class="sidebar" id="sidebar">
-      <div class="nav-label">MENU UTAMA</div>
-      <button class="nav-btn active" data-page="dashboard" onclick="showPage('dashboard',this)"><span class="nav-ico">▦</span>Dashboard</button>
-      <div class="nav-label">DATA AKADEMIK</div>
-      <button class="nav-btn" data-page="students" onclick="showPage('students',this)"><span class="nav-ico">♙</span>Data Siswa</button>
-      <button class="nav-btn" data-page="teachers" onclick="showPage('teachers',this)"><span class="nav-ico">♧</span>Data Guru</button>
-      <button class="nav-btn" data-page="classes" onclick="showPage('classes',this)"><span class="nav-ico">▤</span>Data Kelas</button>
-      <button class="nav-btn" data-page="subjects" onclick="showPage('subjects',this)"><span class="nav-ico">▣</span>Mata Pelajaran</button>
-      <button class="nav-btn" data-page="years" onclick="showPage('years',this)"><span class="nav-ico">◷</span>Tahun Ajaran</button>
-      <button class="nav-btn" data-page="semesters" onclick="showPage('semesters',this)"><span class="nav-ico">◫</span>Semester</button>
-      <button class="nav-btn" data-page="types" onclick="showPage('types',this)"><span class="nav-ico">☷</span>Jenis Penilaian</button>
-      <div class="nav-label">PENILAIAN</div>
-      <button class="nav-btn" data-page="assessments" onclick="showPage('assessments',this)"><span class="nav-ico">▧</span>Daftar Penilaian</button>
-      <button class="nav-btn" data-page="grades" onclick="showPage('grades',this)"><span class="nav-ico">✓</span>Data Nilai</button>
-      <button class="nav-btn" data-page="profile" onclick="showPage('profile',this)"><span class="nav-ico">◎</span>Profil Saya</button>
-    </aside>
-    <main id="mainContent"></main>
-  </div>
-</section>
+    <!-- BAGIAN 3: LOGIN -->
 
-<script>
-const SUPABASE_URL = "https://spxrbvsypmbsomiqwtfx.supabase.co";
-const SUPABASE_ANON_KEY = "sb_publishable_HNxeiKtuOXPieTFjTPiDKw_cBW_vqiN";
-const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
-let currentUser=null, currentProfile=null, currentPage='dashboard';
-const $=id=>document.getElementById(id);
-const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const tableConfig={
- students:{title:'Data Siswa',table:'students',fields:[['nis','NIS','text'],['full_name','Nama Lengkap','text']]},
- teachers:{title:'Data Guru',table:'teachers',fields:[['nip','NIP','text'],['full_name','Nama Lengkap','text']]},
- classes:{title:'Data Kelas',table:'classes',fields:[['name','Nama Kelas','text'],['grade_level','Tingkat (10/11/12)','number']]},
- subjects:{title:'Mata Pelajaran',table:'subjects',fields:[['name','Nama Mata Pelajaran','text']]},
- years:{title:'Tahun Ajaran',table:'academic_years',fields:[['name','Tahun Ajaran (contoh 2026/2027)','text'],['is_active','Jadikan tahun aktif','checkbox']]},
- semesters:{title:'Semester',table:'semesters',fields:[['name','Nama Semester (Ganjil/Genap)','text']]},
- types:{title:'Jenis Penilaian',table:'assessment_types',fields:[['name','Nama Jenis Penilaian','text'],['description','Keterangan','text']]}
-};
-function message(el,text,type='error'){el.innerHTML=`<div class="notice ${type}">${esc(text)}</div>`}
-$('loginRole').addEventListener('change',()=>{const r=$('loginRole').value;$('identityLabel').textContent=r==='ADMIN'?'Email administrator':r==='GURU'?'NIP Guru':'NIS Siswa';$('identity').placeholder=r==='ADMIN'?'admin@ceknilai.com':r==='GURU'?'Masukkan NIP':'Masukkan NIS';$('loginMessage').innerHTML=''});
-async function login(){
- const role=$('loginRole').value, identity=$('identity').value.trim(), password=$('password').value, btn=$('loginButton');
- if(!identity||!password){message($('loginMessage'),'Lengkapi identitas dan kata sandi.');return}
- if(role!=='ADMIN'){message($('loginMessage'),'Login NIP/NIS belum diaktifkan. Kita perlu memasang fungsi autentikasi aman di Supabase terlebih dahulu. Jangan menggunakan password yang disimpan di tabel biasa.');return}
- btn.disabled=true;btn.textContent='Memeriksa...';$('loginMessage').innerHTML='';
- try{
-  const {data,error}=await db.auth.signInWithPassword({email:identity,password});
-  if(error)throw error;
-  currentUser=data.user;
-  const {data:profile,error:pe}=await db.from('profiles').select('*').eq('id',currentUser.id).single();
-  if(pe)throw pe;
-  if(profile.role!=='ADMIN')throw new Error('Akun ini bukan administrator.');
-  currentProfile=profile;openApp();
- }catch(e){message($('loginMessage'),e.message||'Login gagal. Periksa kembali akun Anda.')}
- finally{btn.disabled=false;btn.textContent='Masuk ke aplikasi'}
-}
-async function logout(){await db.auth.signOut();currentUser=null;currentProfile=null;$('app').classList.add('hidden');$('loginScreen').classList.remove('hidden');$('password').value=''}
-function openApp(){
- $('loginScreen').classList.add('hidden');$('app').classList.remove('hidden');
- $('userName').textContent=currentProfile.full_name||'Administrator';$('userRole').textContent=currentProfile.role;$('avatar').textContent=(currentProfile.full_name||'A').charAt(0).toUpperCase();
- showPage('dashboard',document.querySelector('[data-page="dashboard"]'));
-}
-function toggleMenu(){$('sidebar').classList.toggle('open')}
-function showPage(page,el){
- currentPage=page;document.querySelectorAll('.nav-btn').forEach(b=>b.classList.toggle('active',b===el));
- $('sidebar').classList.remove('open');
- if(page==='dashboard')renderDashboard();
- else if(tableConfig[page])renderMaster(page);
- else if(page==='profile')renderProfile();
- else if(page==='assessments')renderAssessments();
- else if(page==='grades')renderGrades();
-}
-function pageHead(title,desc,action=''){return `<div class="page-head"><div><h1>${title}</h1><p>${desc}</p></div>${action}</div>`}
-async function countTable(t){const {count,error}=await db.from(t).select('*',{count:'exact',head:true});if(error) return '—';return count??0}
-async function renderDashboard(){
- $('mainContent').innerHTML=pageHead('Dashboard','Ringkasan data akademik CEK NILAI')+`<div class="stats"><div class="stat"><span>Total Siswa</span><strong id="c-students">…</strong></div><div class="stat"><span>Total Guru</span><strong id="c-teachers">…</strong></div><div class="stat"><span>Rombongan Kelas</span><strong id="c-classes">…</strong></div><div class="stat"><span>Mata Pelajaran</span><strong id="c-subjects">…</strong></div></div><div class="panel"><div class="panel-head"><h3>Selamat datang di CEK NILAI</h3><span class="badge">ADMINISTRATOR</span></div><p style="color:var(--muted);font-size:14px;line-height:1.8;margin:0">Gunakan menu di sebelah kiri untuk mengelola data siswa, guru, kelas, mata pelajaran, tahun ajaran, semester, dan jenis penilaian. Setelah data master tersedia, kita lanjutkan pengaturan penugasan guru serta pengisian nilai.</p></div><div class="panel"><h3>Informasi sistem</h3><div class="notice">Koneksi Supabase aktif. Data disimpan di database Supabase dan akses tetap mengikuti kebijakan keamanan (RLS) yang sudah dibuat.</div></div>`;
- for(const t of ['students','teachers','classes','subjects'])$('c-'+t).textContent=await countTable(t);
-}
-async function renderMaster(key){
- const cfg=tableConfig[key];
- $('mainContent').innerHTML=pageHead(cfg.title,'Tambah, lihat, dan hapus data '+cfg.title.toLowerCase(),`<button class="btn" onclick="openMasterForm('${key}')">＋ Tambah Data</button>`)+`<div id="formArea"></div><div class="panel"><div class="panel-head"><h3>Daftar ${cfg.title}</h3><input id="searchBox" placeholder="Cari data..." style="max-width:220px;padding:9px 11px;border:1px solid var(--line);border-radius:9px" oninput="filterRows()"></div><div class="table-wrap"><table><thead><tr>${cfg.fields.map(f=>`<th>${f[1]}</th>`).join('')}<th>Aksi</th></tr></thead><tbody id="masterRows"><tr><td colspan="${cfg.fields.length+1}" class="empty">Memuat data…</td></tr></tbody></table></div></div>`;
- await loadMaster(key);
-}
-async function loadMaster(key){
- const cfg=tableConfig[key],{data,error}=await db.from(cfg.table).select('*').order(cfg.fields[0][0]);
- const body=$('masterRows');if(!body)return;
- if(error){body.innerHTML=`<tr><td colspan="${cfg.fields.length+1}" class="empty">${esc(error.message)}</td></tr>`;return}
- body.innerHTML=data.length?data.map(row=>`<tr>${cfg.fields.map(f=>`<td>${f[2]==='checkbox'?(row[f[0]]?'Aktif':'Tidak aktif'):esc(row[f[0]])}</td>`).join('')}<td><button class="btn btn-danger" style="padding:7px 10px;font-size:11px" onclick="deleteMaster('${key}','${row.id}')">Hapus</button></td></tr>`).join(''):`<tr><td colspan="${cfg.fields.length+1}" class="empty">Belum ada data. Klik Tambah Data untuk memulai.</td></tr>`;
-}
-function openMasterForm(key){
- const cfg=tableConfig[key],area=$('formArea');
- area.innerHTML=`<div class="panel"><div class="panel-head"><h3>Tambah ${cfg.title}</h3><button class="btn btn-light" onclick="$('formArea').innerHTML=''">Tutup</button></div><form id="masterForm" onsubmit="saveMaster(event,'${key}')"><div class="form-grid">${cfg.fields.map(f=>`<div class="field"><label>${f[1]}</label>${f[2]==='checkbox'?`<select name="${f[0]}"><option value="false">Tidak</option><option value="true">Ya</option></select>`:`<input name="${f[0]}" type="${f[2]}" ${f[2]==='number'?'min="10" max="12"':''} required>`}</div>`).join('')}</div><div id="formMessage"></div><div class="form-actions"><button class="btn" type="submit">Simpan Data</button></div></form></div>`;
-}
-async function saveMaster(ev,key){
- ev.preventDefault();const cfg=tableConfig[key],fd=new FormData(ev.target),record={};
- cfg.fields.forEach(f=>{let v=fd.get(f[0]);record[f[0]]=f[2]==='number'?Number(v):f[2]==='checkbox'?v==='true':String(v||'').trim()});
- const {error}=await db.from(cfg.table).insert(record);
- if(error){message($('formMessage'),error.message);return}
- $('formArea').innerHTML='';await loadMaster(key);
-}
-async function deleteMaster(key,id){
- if(!confirm('Yakin ingin menghapus data ini?'))return;
- const {error}=await db.from(tableConfig[key].table).delete().eq('id',id);
- if(error){alert('Tidak dapat menghapus data: '+error.message);return}
- await loadMaster(key);
-}
-function filterRows(){const q=$('searchBox').value.toLowerCase();document.querySelectorAll('#masterRows tr').forEach(tr=>tr.style.display=tr.innerText.toLowerCase().includes(q)?'':'none')}
-function renderProfile(){
- $('mainContent').innerHTML=pageHead('Profil Saya','Informasi akun yang sedang digunakan')+`<div class="panel" style="max-width:650px"><div class="avatar" style="width:55px;height:55px;font-size:22px;margin-bottom:15px">${esc((currentProfile.full_name||'A').charAt(0).toUpperCase())}</div><h3>${esc(currentProfile.full_name)}</h3><p style="color:var(--muted);font-size:13px">Peran: ${esc(currentProfile.role)}</p><p style="color:var(--muted);font-size:13px">ID akun: ${esc(currentUser.id)}</p></div>`;
-}
-async function renderAssessments(){
- $('mainContent').innerHTML=pageHead('Daftar Penilaian','Penilaian yang sudah dibuat')+`<div class="panel"><div class="table-wrap"><table><thead><tr><th>Nama Penilaian</th><th>Kelas</th><th>Mata Pelajaran</th><th>Tanggal</th><th>Skor Maksimal</th></tr></thead><tbody id="assessmentRows"><tr><td colspan="5" class="empty">Memuat…</td></tr></tbody></table></div></div>`;
- const {data,error}=await db.from('assessments').select('title,assessment_date,max_score,classes(name),subjects(name)').order('assessment_date',{ascending:false});
- $('assessmentRows').innerHTML=error?`<tr><td colspan="5" class="empty">${esc(error.message)}</td></tr>`:data.length?data.map(a=>`<tr><td>${esc(a.title)}</td><td>${esc(a.classes?.name)}</td><td>${esc(a.subjects?.name)}</td><td>${esc(a.assessment_date||'-')}</td><td>${esc(a.max_score)}</td></tr>`).join(''):`<tr><td colspan="5" class="empty">Belum ada penilaian.</td></tr>`;
-}
-async function renderGrades(){
- $('mainContent').innerHTML=pageHead('Data Nilai','Ringkasan nilai yang sudah masuk')+`<div class="panel"><div class="table-wrap"><table><thead><tr><th>Nama Penilaian</th><th>Siswa</th><th>Nilai</th><th>Catatan</th></tr></thead><tbody id="gradeRows"><tr><td colspan="4" class="empty">Memuat…</td></tr></tbody></table></div></div>`;
- const {data,error}=await db.from('grades').select('score,notes,assessments(title),students(full_name,nis)').order('created_at',{ascending:false}).limit(200);
- $('gradeRows').innerHTML=error?`<tr><td colspan="4" class="empty">${esc(error.message)}</td></tr>`:data.length?data.map(g=>`<tr><td>${esc(g.assessments?.title)}</td><td>${esc(g.students?.full_name)} (${esc(g.students?.nis)})</td><td><strong>${esc(g.score)}</strong></td><td>${esc(g.notes||'-')}</td></tr>`).join(''):`<tr><td colspan="4" class="empty">Belum ada nilai.</td></tr>`;
-}
-(async()=>{
- const {data}=await db.auth.getSession();
- if(data.session){
-  currentUser=data.session.user;
-  const {data:p}=await db.from('profiles').select('*').eq('id',currentUser.id).maybeSingle();
-  if(p&&p.role==='ADMIN'){currentProfile=p;openApp()}
- }
-})();
-</script>
+    <!-- BAGIAN 4: DASHBOARD ADMIN -->
+
+    <!-- BAGIAN 5: DATA MASTER -->
+
+    <!-- BAGIAN 6: IMPORT EXCEL -->
+
+    <!-- BAGIAN 7: PENUGASAN GURU -->
+
+    <!-- BAGIAN 8: PENILAIAN -->
+
+    <!-- BAGIAN 9: INPUT NILAI -->
+
+    <!-- BAGIAN 10: DASHBOARD SISWA -->
+
+    <script>
+    // =====================================
+    // KONFIGURASI CEK NILAI
+    // =====================================
+
+    const SUPABASE_URL =
+        "https://spxrbvsypmbsomiqwtfx.supabase.co";
+
+    const SUPABASE_ANON_KEY =
+        "sb_publishable_HNxeiKtuOXPieTFjTPiDKw_cBW_vqiN";
+
+    const db = window.supabase.createClient(
+        SUPABASE_URL,
+        SUPABASE_ANON_KEY
+    );
+
+    // =====================================
+    // VARIABEL GLOBAL APLIKASI
+    // =====================================
+
+    let currentUser = null;
+    let currentProfile = null;
+    let currentRole = null;
+
+    // =====================================
+    // INFORMASI APLIKASI
+    // =====================================
+
+    const APP_NAME = "CEK NILAI";
+    const SCHOOL_NAME = "SMA NEGERI 8 DENPASAR";
+
+    // BAGIAN JAVASCRIPT SELANJUTNYA AKAN DITAMBAHKAN DI SINI
+
+    </script>
+
 </body>
 </html>
